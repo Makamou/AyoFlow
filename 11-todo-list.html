@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AyoFlow — a calm, modern to-do list to help you plan your day, set priorities, and stay focused."
+    />
+    <meta name="theme-color" content="#4d5e60" />
+    <title>AyoFlow · Mindful To-Do List</title>
+    <link rel="stylesheet" href="todo.css" />
+    <link rel="icon" type="image/webp" href="./width_200.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cookie&family=Courgette&family=Inter:wght@400;500;600;700&family=Limelight&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <main id="main" class="app-container" aria-labelledby="brand-title">
+      <header class="app-header">
+        <div class="brand">
+          <img
+            class="logo"
+            src="./width_200.webp"
+            alt="AyoFlow logo"
+            width="96"
+            height="96"
+          />
+          <div class="brand-text">
+            <h1 id="brand-title" class="title-company">AyoFlow</h1>
+            <p class="brand-tagline">Plan calmly. Finish proudly.</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Toggle theme"
+          >
+            <span class="icon-sun" aria-hidden="true">☀</span>
+            <span class="icon-moon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="card add-card" aria-label="Add a new task">
+        <form id="task-form" class="task-form" novalidate>
+          <label class="visually-hidden" for="input-task">Task</label>
+          <div class="input-row">
+            <input
+              id="input-task"
+              name="task"
+              type="text"
+              placeholder="What's on your mind?"
+              autocomplete="off"
+              required
+              maxlength="120"
+            />
+            <button
+              type="submit"
+              class="btn-primary"
+              aria-label="Add task"
+              title="Add task"
+            >
+              <span aria-hidden="true">＋</span>
+              <span class="visually-hidden">Add</span>
+            </button>
+          </div>
+
+          <div class="meta-row">
+            <div class="field">
+              <label for="date-task">Due date</label>
+              <input id="date-task" name="date" type="date" />
+            </div>
+            <div class="field">
+              <label for="time-task">Time</label>
+              <input id="time-task" name="time" type="time" />
+            </div>
+            <div class="field">
+              <label for="priority-task">Priority</label>
+              <select id="priority-task" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <p class="app-motivated">
+          Start your day organized. Try AyoFlow now.
+        </p>
+      </section>
+
+      <section class="card list-card" aria-label="Your tasks">
+        <div class="toolbar">
+          <label class="visually-hidden" for="search-task">Search tasks</label>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="search-task"
+              type="search"
+              placeholder="Search tasks..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div
+            class="filters"
+            role="tablist"
+            aria-label="Filter tasks"
+          >
+            <button
+              type="button"
+              class="filter-btn is-active"
+              role="tab"
+              aria-selected="true"
+              data-filter="all"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              role="tab"
+              aria-selected="false"
+              data-filter="active"
+            >
+              Active
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              role="tab"
+              aria-selected="false"
+              data-filter="completed"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+
+        <div class="progress" aria-hidden="true">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <p id="stats" class="stats" aria-live="polite">No tasks yet.</p>
+
+        <ul
+          id="task-list"
+          class="task-set"
+          aria-label="Task list"
+        ></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">🌱</span>
+          <p class="empty-title">Nothing here yet</p>
+          <p class="empty-sub">
+            Add your first task above and start your flow.
+          </p>
+        </div>
+
+        <div class="list-actions">
+          <button
+            id="clear-completed"
+            type="button"
+            class="btn-ghost"
+          >
+            Clear completed
+          </button>
+          <button
+            id="clear-all"
+            type="button"
+            class="btn-ghost btn-danger"
+          >
+            Clear all
+          </button>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p>Made with care · AyoFlow &copy; <span id="year"></span></p>
+      </footer>
+    </main>
+
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <script src="11-todo-list.js"></script>
+  </body>
+</html>
